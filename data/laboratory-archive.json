@@ -1,0 +1,208 @@
+{
+  "sets": {
+    "参考证书": [
+      {
+        "id": "R1",
+        "facts": {
+          "laboratory": "north",
+          "serial": "STD-771",
+          "from": "2026-11-01",
+          "until": "2027-02-01",
+          "span": [
+            0,
+            100
+          ],
+          "unit": "kPa"
+        }
+      },
+      {
+        "id": "R2",
+        "facts": {
+          "laboratory": "west",
+          "serial": "STD-198",
+          "from": "2026-12-01",
+          "until": "2027-03-01",
+          "span": [
+            40,
+            68
+          ],
+          "unit": "kPa"
+        }
+      },
+      {
+        "id": "R3",
+        "facts": {
+          "laboratory": "west",
+          "serial": "STD-291",
+          "from": "2026-12-01",
+          "until": "2027-03-01",
+          "span": [
+            55,
+            100
+          ],
+          "unit": "kPa"
+        }
+      }
+    ],
+    "校准记录": [
+      {
+        "id": "C-A",
+        "facts": {
+          "instrument": "M200",
+          "at": "2026-12-13",
+          "customer": "lab-elm",
+          "uses": [
+            {
+              "cert": "R1",
+              "span": [
+                5,
+                96
+              ]
+            },
+            {
+              "cert": "R2",
+              "span": [
+                40,
+                65
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C-B",
+        "facts": {
+          "instrument": "M26",
+          "at": "2027-01-09",
+          "customer": "lab-lime",
+          "uses": [
+            {
+              "cert": "C-A",
+              "span": [
+                38,
+                58
+              ]
+            },
+            {
+              "cert": "R3",
+              "span": [
+                55,
+                82
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "C-C",
+        "facts": {
+          "instrument": "M26",
+          "at": "2027-01-12",
+          "customer": "lab-lime",
+          "uses": [
+            {
+              "cert": "C-A",
+              "span": [
+                85,
+                88
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "变化通知": [
+      {
+        "id": "N1",
+        "facts": {
+          "cert": "R1",
+          "kind": "withdraw",
+          "at": "2027-01-18",
+          "affectedFrom": "2026-12-09",
+          "affectedUntil": "2026-12-20",
+          "span": [
+            55,
+            82
+          ],
+          "issuer": "north"
+        }
+      },
+      {
+        "id": "N2",
+        "facts": {
+          "cert": "R1",
+          "kind": "withdraw",
+          "at": "2027-01-19",
+          "affectedFrom": "2026-12-12",
+          "affectedUntil": "2026-12-14",
+          "span": [
+            25,
+            37
+          ],
+          "issuer": "north"
+        }
+      },
+      {
+        "id": "N3",
+        "facts": {
+          "cert": "R1",
+          "kind": "restore",
+          "at": "2027-01-25",
+          "supersedes": "N1",
+          "span": [
+            75,
+            82
+          ],
+          "issuer": "north"
+        }
+      }
+    ],
+    "客户报文": [
+      {
+        "id": "U1",
+        "facts": {
+          "client": "lab-elm",
+          "instrument": "M200",
+          "cert": "C-A",
+          "happenedOn": "2027-01-10",
+          "receivedOn": "2027-01-20",
+          "span": [
+            57,
+            72
+          ],
+          "purpose": "reference"
+        }
+      },
+      {
+        "id": "U2",
+        "facts": {
+          "client": "lab-lime",
+          "instrument": "M26",
+          "cert": "C-B",
+          "happenedOn": "2027-01-20",
+          "receivedOn": "2027-01-21",
+          "span": [
+            40,
+            58
+          ],
+          "purpose": "acceptance"
+        }
+      },
+      {
+        "id": "U3",
+        "facts": {
+          "client": "lab-lime",
+          "instrument": "M26",
+          "cert": "C-C",
+          "happenedOn": null,
+          "receivedOn": "2027-01-21",
+          "span": [
+            86,
+            88
+          ],
+          "purpose": "acceptance"
+        }
+      }
+    ]
+  }
+}
